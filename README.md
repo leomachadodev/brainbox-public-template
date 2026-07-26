@@ -66,6 +66,24 @@ The app expects the Lovable Cloud env vars (`VITE_SUPABASE_URL`,
 environment. For a local backend, point them at your own Supabase project and
 run the migrations in `supabase/migrations/`.
 
+## Configuração
+
+1. Clone o projeto
+
+2. Crie o arquivo de ambiente:
+
+cp .env.example .env
+
+3. Configure suas próprias credenciais do Supabase
+
+4. Instale as dependências:
+
+npm install
+
+5. Rode o projeto:
+
+npm run dev
+
 ## Build with Lovable
 
 This project is built and maintained via [Lovable](https://lovable.dev). Open
