@@ -1,276 +1,165 @@
 # 🧠 BrainBox — Workspace OS
 
-BrainBox is a personal Workspace OS designed to organize digital tools, resources, and knowledge in a structured workspace.
+**Organize your digital world. Stop managing tabs. Start organizing your digital environment.**
 
-Instead of managing dozens of browser tabs, BrainBox transforms every resource into a **Live App** organized inside a **Space**.
-
-The system replaces the traditional tab-based workflow with a hierarchy:
-
-```
-Space
- └── Live App
-      └── Native Screen
-```
-
-Each Live App represents a tool, resource, or piece of knowledge that lives inside your workspace.
+> Transform every tool, resource, and piece of knowledge into a **Live App** organized inside a **Space**.
 
 ---
 
-# ✨ Features
+## ✨ What is BrainBox?
 
-## Workspace Management
+BrainBox is a personal Workspace OS designed to replace browser tab chaos with a structured, intelligent workspace.
 
-- Create and manage Spaces
-- Organize tools by context
-- Add covers and visual identity
-- Favorite and archive resources
-- Duplicate and move Live Apps
-- Rename and manage workspace items
+Instead of managing dozens of tabs, BrainBox lets you:
+- 📦 Organize tools by context in **Spaces**
+- 🔗 Add resources as **Live Apps**
+- 📊 Access them instantly from a beautiful dashboard
+- 🎯 Keep everything organized and searchable
 
-## Live Apps
+### The Hierarchy
 
-Supported app types:
-
-- GitHub Repository
-- Website / URL
-- Site
-- Framework
-- Method
-- Skill
-- Document
-- Video
-- Course
-- RSS Feed
-- YouTube
-- PDF
-- API
-- Prompt
-- Other resources
-
-## User System
-
-- Email/password authentication
-- Google authentication
-- Multi-user architecture
-- Private user data
-- Row Level Security (RLS)
-
-Each user only has access to their own:
-
-- Spaces
-- Live Apps
-- History
-- Preferences
+```
+Dashboard
+  └── Space (Project context)
+       └── Live App (Tool, resource, or knowledge)
+            └── Native Screen (Display)
+```
 
 ---
 
-# 🏗 Architecture
+## 🎯 Key Features
 
-```
-Home Dashboard
+### Workspace Management
+✅ Create & manage unlimited Spaces  
+✅ Organize tools by project or context  
+✅ Add visual covers & branding  
+✅ Favorite, archive, and manage resources  
+✅ Duplicate and move Live Apps  
+✅ Full rename and organization system  
 
- └── Space
-      └── Live App
-            └── Native Screen
-```
+### Supported Live App Types
+- 🔗 GitHub Repository
+- 🌐 Website / URL
+- 📄 Site / Documentation
+- 🛠 Framework / Method
+- 💡 Skill / Learning Resource
+- 📹 Video / YouTube
+- 📚 Course / Document
+- 📰 RSS Feed / News
+- 📄 PDF
+- 🔌 API
+- ✨ Prompt / Template
+- ➕ And more...
 
-Example:
-
-```
-Product Development Space
-
- ├── GitHub Repository
- ├── Product Documentation
- ├── UX Research Notes
- ├── API Documentation
- └── Learning Resources
-```
-
-BrainBox works as a personal operating system for organizing digital workflows, tools, and knowledge.
-
----
-
-# 🧩 Stack
-
-## Frontend
-
-- React 19
-- TypeScript
-- Tailwind CSS v4
-- shadcn/ui
-- Vite
-
-## Full Stack Framework
-
-- TanStack Start
-- File-based routing
-- Server functions
-
-## Backend
-
-- Supabase
-- PostgreSQL
-- Authentication
-- Storage
-- Row Level Security
-
-## Deployment
-
-Compatible with:
-
-- Cloudflare Workers
-- Vercel
-- Other React hosting platforms
+### Security & Privacy
+🔐 Email/Password & Google Auth  
+🔐 Multi-user architecture  
+🔐 Row Level Security (RLS)  
+🔐 Each user sees only their own data  
+🔐 No data sharing between users  
 
 ---
 
-# 🗄 Data Model
+## 🏗️ Architecture
+
+```
+User Dashboard
+  ├── Product Development Space
+  │    ├── GitHub Repository
+  │    ├── Product Documentation
+  │    ├── UX Research Notes
+  │    └── API Documentation
+  │
+  ├── Learning Space
+  │    ├── Course
+  │    ├── Tutorial Video
+  │    └── Documentation
+  │
+  └── Reference Space
+       ├── Design System
+       ├── Component Library
+       └── Code Snippets
+```
+
+---
+
+## 🛠️ Tech Stack
+
+| Layer | Technology |
+|---|---|
+| **Frontend** | React 19 · TypeScript · Tailwind CSS v4 · shadcn/ui · Vite |
+| **Framework** | TanStack Start · File-based routing · Server functions |
+| **Backend** | Supabase · PostgreSQL · Authentication · Storage |
+| **Database** | Row Level Security (RLS) · User-specific data isolation |
+| **Deployment** | Cloudflare Workers · Vercel · Any React host |
+
+---
+
+## 📊 Data Model
 
 | Table | Purpose |
 |---|---|
-| profiles | User profile information |
-| spaces | User workspace contexts |
-| live_apps | Applications and resources inside spaces |
-| history_entries | Recently visited screens |
+| `profiles` | User profile information |
+| `spaces` | User workspace contexts |
+| `live_apps` | Tools & resources inside spaces |
+| `history_entries` | Recently visited screens |
 
-All tables use Supabase Row Level Security.
-
-Example:
-
-```
-User A
-
- ├── Space A
- │     ├── Live App
- │     └── Live App
- │
-User B
-
- ├── Space B
-       ├── Live App
-       └── Live App
-```
-
-Users cannot access other users' data.
+**Security:** All tables protected by Supabase Row Level Security.
 
 ---
 
-# 🚀 Installation
+## 🚀 Quick Start
 
-## 1. Clone repository
-
+### 1️⃣ Clone Repository
 ```bash
 git clone https://github.com/leomachadodev/brainbox-public-template.git
-
 cd brainbox-public-template
 ```
 
----
-
-## 2. Install dependencies
-
-Using npm:
-
+### 2️⃣ Install Dependencies
 ```bash
 npm install
-```
-
-or using bun:
-
-```bash
+# or
 bun install
 ```
 
----
-
-## 3. Configure environment variables
-
-Create your local environment file:
-
+### 3️⃣ Configure Environment
 ```bash
 cp .env.example .env
 ```
 
-Configure your own Supabase project:
-
+Add your Supabase credentials:
 ```env
-# Supabase
-
-SUPABASE_PROJECT_ID=
-SUPABASE_PUBLISHABLE_KEY=
-SUPABASE_URL=
-
-# Frontend (Vite)
-
-VITE_SUPABASE_PROJECT_ID=
-VITE_SUPABASE_PUBLISHABLE_KEY=
-VITE_SUPABASE_URL=
-
-# Backend / Server only
-
-SUPABASE_SERVICE_ROLE_KEY=
-
-# Encryption
-
-APP_USER_CONNECTION_KEY_SECRET=
-
-# Optional integrations
-
-LOVABLE_API_KEY=
+VITE_SUPABASE_URL=your_supabase_url
+VITE_SUPABASE_PUBLISHABLE_KEY=your_key
+SUPABASE_SERVICE_ROLE_KEY=your_service_role_key
+APP_USER_CONNECTION_KEY_SECRET=your_secret
 ```
 
----
-
-# 🗃 Database Setup
-
-This repository does not include any production database.
-
-Each installation requires its own Supabase project.
-
-Run the migrations located at:
-
-```
-supabase/migrations/
+### 4️⃣ Setup Database
+```bash
+# Apply migrations
+npm run db:migrate
 ```
 
-After configuring your Supabase project, apply the database migrations.
-
----
-
-# ▶️ Run locally
-
-Start development server:
-
+### 5️⃣ Run Locally
 ```bash
 npm run dev
 ```
 
-or:
-
-```bash
-bun run dev
-```
-
-Open:
-
-```
-http://localhost:5173
-```
+Open: **http://localhost:5173**
 
 ---
 
-# 🔐 Security
+## 🔐 Security Best Practices
 
-This repository follows these principles:
+✅ No production credentials in repo  
+✅ No personal data included  
+✅ `.env` files are ignored  
+✅ Each installation uses isolated Supabase backend  
+✅ Database access protected by RLS  
 
-- No production credentials included
-- No personal data included
-- `.env` files are ignored
-- Each installation uses its own Supabase backend
-- Database access protected by Row Level Security
-
-Never commit:
-
+**Never commit:**
 ```
 .env
 .env.local
@@ -279,95 +168,76 @@ Never commit:
 
 ---
 
-# 📂 Project Structure
+## 📁 Project Structure
 
 ```
 brainbox/
-
 ├── src/
-│   ├── components/
-│   ├── routes/
-│   ├── integrations/
-│   ├── server/
-│   └── lib/
-│
+│   ├── components/       # React components
+│   ├── routes/          # TanStack Start routes
+│   ├── integrations/    # External integrations
+│   ├── server/          # Server functions
+│   └── lib/             # Utilities & helpers
 ├── supabase/
-│   ├── migrations/
-│   └── config.toml
-│
-├── public/
-│
-├── package.json
+│   ├── migrations/      # Database migrations
+│   └── config.toml      # Supabase config
+├── public/              # Static assets
 └── README.md
 ```
 
 ---
 
-# 🛠 Development
+## 🛠️ Development
 
-The project can be extended with:
-
-- New Live App providers
-- Additional integrations
-- AI assistants
-- Automation workflows
-- Custom workspace modules
-- New authentication providers
+Extend BrainBox with:
+- 🤖 New Live App providers
+- 🔌 Additional integrations
+- 🧠 AI assistants
+- ⚙️ Automation workflows
+- 🎨 Custom workspace modules
+- 🔑 New authentication providers
 
 ---
 
-# 🤝 Contributing
-
-Contributions are welcome.
-
-Steps:
+## 🤝 Contributing
 
 1. Fork this repository
-
-2. Create a feature branch:
-
-```bash
-git checkout -b feature/new-feature
-```
-
-3. Commit changes:
-
-```bash
-git commit -m "Add new feature"
-```
-
-4. Push branch:
-
-```bash
-git push origin feature/new-feature
-```
-
+2. Create a feature branch: `git checkout -b feature/amazing-feature`
+3. Commit changes: `git commit -m "Add amazing feature"`
+4. Push to branch: `git push origin feature/amazing-feature`
 5. Open a Pull Request
 
 ---
 
-# 📄 License
+## 📄 License
 
-MIT License
-
-Copyright (c) 2026 leomachadodev
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files, to deal in the Software
-without restriction, including without limitation the rights to use, copy,
-modify, merge, publish, distribute, sublicense, and/or sell copies of the Software.
-
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND.
+MIT License © 2026 [Leonardo Machado](https://github.com/leomachadodev)
 
 ---
 
-# ⭐ About
-
-BrainBox is an experiment in creating a personal operating system for knowledge, tools, and digital workflows.
-
-The idea is simple:
+## 🌟 Philosophy
 
 **Stop collecting tabs. Start organizing your digital environment.**
+
+BrainBox is built on the belief that knowledge workers need better tools to manage their digital life. Every feature prioritizes:
+
+- 🎯 Simplicity & clarity
+- 🔒 Security & privacy
+- ⚡ Speed & efficiency
+- 🎨 Beautiful design
+- 🧠 Intelligent organization
+
+---
+
+## 📞 Support
+
+Questions? Check the documentation or open an issue on GitHub.
+
+**Made with ❤️ by [Leonardo Machado](https://linkedin.com/in/leomachado-dev)**
+
+---
+
+![BrainBox](https://img.shields.io/badge/BrainBox-Workspace%20OS-3366FF?style=for-the-badge)
+![React 19](https://img.shields.io/badge/React-19-61DAFB?style=for-the-badge&logo=react&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white)
+![Supabase](https://img.shields.io/badge/Supabase-3ECF8E?style=for-the-badge&logo=supabase&logoColor=white)
